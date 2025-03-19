@@ -1,0 +1,26 @@
+# Visual Studio-specifieke bestanden
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+
+# Build bestanden
+bin/
+obj/
+out/
+
+# Docker gerelateerde bestanden
+*.dockerfile.user
+**/docker-compose.override.yml
+**/docker-compose.*.override.yml
+**/obj/Docker/
+**/bin/Docker/
+**/.dockerignore
+
+# Logs en tijdelijke bestanden
+logs/
+*.log
+**/logs/
+**/temp/
