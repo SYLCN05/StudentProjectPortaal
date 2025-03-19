@@ -1,5 +1,6 @@
 # Visual Studio-specifieke bestanden
 .vs/
+.vs
 *.user
 *.suo
 *.userosscache
