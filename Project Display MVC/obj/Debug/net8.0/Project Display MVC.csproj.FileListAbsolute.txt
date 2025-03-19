@@ -1,0 +1,31 @@
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\appsettings.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.staticwebassets.runtime.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.exe
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.deps.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.runtimeconfig.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.dll
+C:\Users\siyar\source\repos\project-display\Project Display MVC\bin\Debug\net8.0\Project Display MVC.pdb
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.AssemblyInfoInputs.cache
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.AssemblyInfo.cs
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.csproj.CoreCompileInputs.cache
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.RazorAssemblyInfo.cache
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.RazorAssemblyInfo.cs
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.sourcelink.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets\msbuild.Project Display MVC.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets\msbuild.build.Project Display MVC.props
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.Project Display MVC.props
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.Project Display MVC.props
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\scopedcss\bundle\Project Display MVC.styles.css
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\scopedcss\projectbundle\Project Display MVC.bundle.scp.css
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.dll
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\refint\Project Display MVC.dll
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.pdb
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\Project Display MVC.genruntimeconfig.cache
+C:\Users\siyar\source\repos\project-display\Project Display MVC\obj\Debug\net8.0\ref\Project Display MVC.dll

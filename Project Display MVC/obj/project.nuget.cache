@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "yRiSrtdp/aE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Project Display MVC.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\siyar\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.21.0\\microsoft.visualstudio.azure.containers.tools.targets.1.21.0.nupkg.sha512"
+  ],
+  "logs": []
+}
