@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Project Display MVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+85c984a8e1fe6da1462de4cdc05518a036e1e0de")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee93304c86213abaab138d91d9a7b8c16bc27c6f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Project Display MVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Project Display MVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

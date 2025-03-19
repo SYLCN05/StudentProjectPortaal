@@ -1,12 +1,13 @@
 # Visual Studio-specifieke bestanden
 .vs/
 .vs
+.db
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 *.VC.db
-
+*.cache
 # Build bestanden
 bin/
 obj/
