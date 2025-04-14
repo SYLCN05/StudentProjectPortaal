@@ -5,7 +5,7 @@
 *.userosscache
 *.sln.docstates
 *.VC.db
-
+Project Display MVC/appsettings.json
 # Build bestanden
 bin/
 obj/

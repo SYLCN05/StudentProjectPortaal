@@ -104,6 +104,23 @@ namespace Project_Display_MVC.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Studenten");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "S1195133@student.windesheim.nl"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "S1182823@student.windesheim.nl"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Email = "S1193847@student.windesheim.nl"
+                        });
                 });
 
             modelBuilder.Entity("Project_Display_MVC.Models.Video", b =>
@@ -113,9 +130,6 @@ namespace Project_Display_MVC.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("AdminId")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Beschrijving")
                         .IsRequired()
@@ -140,11 +154,31 @@ namespace Project_Display_MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AdminId");
-
                     b.HasIndex("StudentId");
 
                     b.ToTable("Videos");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Beschrijving = "Dit is een beschrijving",
+                            Goedgekeurd = false,
+                            StudentId = 1,
+                            Title = "TestVideo1",
+                            UploadDatum = new DateTime(2025, 4, 12, 13, 30, 0, 0, DateTimeKind.Utc),
+                            VideoPad = "/videos/Testvideo1.mp4"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Beschrijving = "Dit is ook een beschrijving",
+                            Goedgekeurd = false,
+                            StudentId = 2,
+                            Title = "TestVideo2",
+                            UploadDatum = new DateTime(2025, 4, 14, 12, 30, 0, 0, DateTimeKind.Utc),
+                            VideoPad = "/videos/Testvideo2.mp4"
+                        });
                 });
 
             modelBuilder.Entity("Project_Display_MVC.Models.PlaylistVideos", b =>
@@ -168,10 +202,6 @@ namespace Project_Display_MVC.Migrations
 
             modelBuilder.Entity("Project_Display_MVC.Models.Video", b =>
                 {
-                    b.HasOne("Project_Display_MVC.Models.Admin", null)
-                        .WithMany("Videos")
-                        .HasForeignKey("AdminId");
-
                     b.HasOne("Project_Display_MVC.Models.Student", "Student")
                         .WithMany("Videos")
                         .HasForeignKey("StudentId")
@@ -179,11 +209,6 @@ namespace Project_Display_MVC.Migrations
                         .IsRequired();
 
                     b.Navigation("Student");
-                });
-
-            modelBuilder.Entity("Project_Display_MVC.Models.Admin", b =>
-                {
-                    b.Navigation("Videos");
                 });
 
             modelBuilder.Entity("Project_Display_MVC.Models.Playlist", b =>

@@ -8,7 +8,7 @@
 
         public bool Goedgekeurd { get; set; }
 
-        public DateTime UploadDatum { get; set; } = DateTime.Now;
+        public DateTime UploadDatum { get; set; } 
 
         public int StudentId { get; set; }
 

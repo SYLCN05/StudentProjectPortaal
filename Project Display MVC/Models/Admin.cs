@@ -6,6 +6,6 @@
         public string Email { get; set; }
         public string Wachtwoord {  get; set; }
 
-        public List<Video> Videos { get; set; }
+        
     }
 }
