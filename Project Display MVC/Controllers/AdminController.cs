@@ -42,7 +42,17 @@ namespace Project_Display_MVC.Controllers
         {
             var nieuwePlaylist = await _context.Playlists.AddAsync(playlist);
             await _context.SaveChangesAsync();
-            return RedirectToAction("Index");
+            return RedirectToAction("Playlist");
+        }
+
+        public async Task<IActionResult> DeletePlaylist(int id)
+        {
+            var playlistGekozen = await _context.Playlists.FindAsync(id);
+            _context.Playlists.Remove(playlistGekozen);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Playlist");
+
         }
 
     }

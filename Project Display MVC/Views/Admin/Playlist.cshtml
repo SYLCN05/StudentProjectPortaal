@@ -21,7 +21,7 @@
                 <h3 style="margin-left:5px;">@playlist.Naam</h3>
                 <div class="btn-group">
                     <a class=" btn btn-primary">bekijken</a>
-                    <a class=" btn btn-primary">verwijderen</a>
+                    <a class=" btn btn-primary" asp-controller="Admin" asp-action="DeletePlaylist" asp-route-id="@playlist.Id">verwijderem</a>
                 </div>
             </div>
         }
