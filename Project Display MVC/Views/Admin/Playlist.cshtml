@@ -1,17 +1,38 @@
-﻿@{
+﻿@model List<Playlist>;
+@{
     ViewData["Title"] = "Admin";
     Layout = "/Views/Shared/_AdminLayout.cshtml";
 }
+
+
 <div class="btn-group d-flex justify-content-center align-content-center w-25" style="margin-left:400px;">
-    <a class="btn btn-primary">Maak een playlist</a>
-    <a class="btn btn-primary">Verwijder een playlist</a>
+    <a class="btn btn-primary" asp-controller="Admin" asp-action="CreatePlaylist">Maak een playlist</a>
 </div>
 <br />
 <br />
-<div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card shadow" style="margin-left:400px; margin-bottom:10px; ">
-    <h3 style="margin-left:5px;">Title playlist</h3>
-    <div class="btn-group">
-        <a class=" btn btn-primary">bekijken</a>
-        <a class=" btn btn-primary">verwijderen</a>
-    </div>
-</div>
+
+@{
+  
+    if (Model.Any())
+    {
+        foreach (var playlist in Model)
+        {
+            <div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card shadow" style="margin-left:400px; margin-bottom:10px; ">
+                <h3 style="margin-left:5px;">@playlist.Naam</h3>
+                <div class="btn-group">
+                    <a class=" btn btn-primary">bekijken</a>
+                    <a class=" btn btn-primary">verwijderen</a>
+                </div>
+            </div>
+        }
+    }
+   
+    else
+    {
+        <div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card shadow" style="margin-left:400px; margin-bottom:10px; ">
+            <h3 style="margin-left:5px;">er zijn geen playlisten</h3>
+           
+        </div>
+    }
+
+}

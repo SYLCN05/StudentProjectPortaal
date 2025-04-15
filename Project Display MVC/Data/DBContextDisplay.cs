@@ -12,6 +12,8 @@ namespace Project_Display_MVC.Data
         public DbSet<Student> Studenten {  get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Admin> Admins { get; set; }
+
+        public DbSet<Playlist> Playlists { get; set; }
         public DbSet<PlaylistVideos> PlaylistVideos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

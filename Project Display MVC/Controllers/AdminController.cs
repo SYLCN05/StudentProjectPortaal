@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Project_Display_MVC.Data;
+using Project_Display_MVC.Models;
 
 namespace Project_Display_MVC.Controllers
 {
@@ -18,15 +19,28 @@ namespace Project_Display_MVC.Controllers
             return View(taken);
         }
 
-        public IActionResult Playlist()
+        public async Task<IActionResult> Playlist()
         {
-            return View();
+            var playlisten = await _context.Playlists.ToListAsync();
+            return View(playlisten);
         }
 
         public async Task<IActionResult> Goedkeuren(int id) 
         {
             var taak = await _context.Videos.FirstOrDefaultAsync(x => id == x.Id);
             taak.Goedgekeurd = true;
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult CreatePlaylist()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> CreatePlaylistPost(Playlist playlist)
+        {
+            var nieuwePlaylist = await _context.Playlists.AddAsync(playlist);
             await _context.SaveChangesAsync();
             return RedirectToAction("Index");
         }

@@ -60,7 +60,7 @@ namespace Project_Display_MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Playlist");
+                    b.ToTable("Playlists");
                 });
 
             modelBuilder.Entity("Project_Display_MVC.Models.PlaylistVideos", b =>
