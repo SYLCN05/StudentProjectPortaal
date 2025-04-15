@@ -24,3 +24,6 @@ logs/
 *.log
 **/logs/
 **/temp/
+
+#andere
+**/appsettings.json
