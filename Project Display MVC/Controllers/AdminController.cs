@@ -22,9 +22,13 @@ namespace Project_Display_MVC.Controllers
         {
             return View();
         }
-        public IActionResult Test2()
+
+        public async Task<IActionResult> Goedkeuren(int id) 
         {
-            return Content("Dit werkt!");
+            var taak = await _context.Videos.FirstOrDefaultAsync(x => id == x.Id);
+            taak.Goedgekeurd = true;
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Index");
         }
 
     }
