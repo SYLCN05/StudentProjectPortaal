@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Project_Display_MVC.Data;
+using Project_Display_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<DBContextDisplay>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
-    );
+);
+builder.Services.AddScoped<VideoService>(); // Voor uploaden van video's
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
