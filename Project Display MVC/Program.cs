@@ -1,20 +1,38 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Project_Display_MVC.Data;
+using Project_Display_MVC.Services;  
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Database context (als je een database gebruikt)
 builder.Services.AddDbContext<DBContextDisplay>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
-    );
+);
+
+// ✅ Magic Link Service toevoegen aan DI
+builder.Services.AddScoped<IMagicLinkService, MagicLinkService>();
+
+// ✅ Cookie-authenticatie instellen
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Home/Index"; // optioneel, bepaalt waar je gebruiker naartoe gaat als ze niet ingelogd zijn
+        options.Cookie.Name = "auth_token"; // naam van de cookie
+        options.Cookie.HttpOnly = true; // maakt de cookie niet beschikbaar voor JavaScript
+        options.Cookie.SameSite = SameSiteMode.Strict; // zorgt voor striktere beveiliging
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // alleen verzenden via https als dat het geval is
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -23,10 +41,12 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication(); 
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}"
+);
 
 app.Run();
