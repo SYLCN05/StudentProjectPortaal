@@ -13,6 +13,10 @@ builder.Services.AddDbContext<DBContextDisplay>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 
+builder.Services.Configure<Project_Display_MVC.Configuration.JwtSettings>(
+    builder.Configuration.GetSection("Jwt")
+);
+
 // ✅ Magic Link Service toevoegen aan DI
 builder.Services.AddScoped<IMagicLinkService, MagicLinkService>();
 

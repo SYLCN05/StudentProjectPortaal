@@ -7,10 +7,18 @@ namespace Project_Display_MVC.Services
     using System.Security.Claims;
     using System.Text;
     using Microsoft.IdentityModel.Tokens;
+    using Microsoft.Extensions.Options;
+
 
     public class MagicLinkService : IMagicLinkService
     {
-        private readonly string _secret = "biKIDqUfqGAUmzR4t1LrQeqQdK22KfN00oJE+Mpy8S+WgATXZN367vmVKQ57nWHa";
+        private readonly string _secret;
+
+        public MagicLinkService(IOptions<Configuration.JwtSettings> jwtOptions)
+        {
+            _secret = jwtOptions.Value.Secret 
+                ?? throw new ArgumentNullException(nameof(jwtOptions.Value.Secret), "JWT secret is missing from configuration.");
+        }
 
         public string GenerateToken(string email)
         {

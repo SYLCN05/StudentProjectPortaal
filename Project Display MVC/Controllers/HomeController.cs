@@ -30,7 +30,7 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
-        [Authorize]
+        // [Authorize] werkt nog niet
         public IActionResult Upload()
         {
             return View();
@@ -39,6 +39,7 @@ namespace Project_Display_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> SendMagicLink(string email)
         {
+            Console.WriteLine("Link is verstuurd");
             var token = _magicLinkService.GenerateToken(email);
             var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
 
