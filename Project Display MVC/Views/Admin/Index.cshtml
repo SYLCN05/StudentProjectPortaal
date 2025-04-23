@@ -17,7 +17,7 @@
                 <div class="btn-group">
                     <a class="btn btn-primary" asp-controller="Admin" asp-action="ViewVideo" asp-route-id="@video.Id">bekijken</a>
                     <a class="btn btn-primary" asp-controller="Admin" asp-action="Goedkeuren" asp-route-id="@video.Id">goedkeuren</a>
-                    <a class="btn btn-primary">afkeuren</a>
+                    <a class="btn btn-primary" asp-controller="Admin" asp-action="Afkeuren" asp-route-id="@video.Id">afkeuren</a>
                 </div>
             </div>
         }
