@@ -2,16 +2,17 @@
     ViewData["Title"] = "Upload";
 }
 <head>
-
 </head>
 <div class="container w-75 d-flex justify-content-center align-items-center flex-column bg-primary-subtle" style="height:700px; margin-top:50px;">
     <h2 class="text-dark" style="position:relative">Upload Video</h2>
-    <label class="text-dark"></label>
-    <label class="text-dark">Naam van het project</label>
-    <input class="form-control w-75 m-5 mt-2 mb-2 " type="tekst" placeholder="Naam" />
-    <label class="text-dark">Beschrijving van het project</label>
-    <textarea class="form-control w-75 m-5 mt-2 mb-2" rows="4" placeholder="Beschrijving..."></textarea>
-    <label class="text-dark">Kies een bestand</label>
-    <input class="form-control w-75 m-5 mt-2 mb-2 " type="file" />
-    <input type="button" class="btn btn-primary m-5 w-25" value="Upload" />
+    <form asp-action="Upload" method="post" enctype="multipart/form-data" style="position:relative">
+        <label class="text-dark">Naam van het project</label>
+        <input class="form-control w-75 m-5 mt-2 mb-2" type="text" name="title" placeholder="Naam" />
+        <label class="text-dark">Beschrijving van het project</label>
+        <textarea class="form-control w-75 m-5 mt-2 mb-2" rows="4" name="beschrijving" placeholder="Beschrijving..."></textarea>
+        <label class="text-dark">Kies een bestand</label>
+        <input class="form-control w-75 m-5 mt-2 mb-2" type="file" name="videoFile" accept=".mp4,.avi,.mov" />
+        <input type="hidden" name="studentId" value="1" /> @* Momenteel hardcoded (later aanpassen) *@
+        <button type="submit" class="btn btn-primary m-5 w-25">Upload</button>
+    </form>
 </div>
