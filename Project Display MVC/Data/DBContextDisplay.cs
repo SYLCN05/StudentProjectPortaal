@@ -12,6 +12,8 @@ namespace Project_Display_MVC.Data
         public DbSet<Student> Studenten {  get; set; }
         public DbSet<Video> Videos { get; set; }
         public DbSet<Admin> Admins { get; set; }
+
+        public DbSet<Playlist> Playlists { get; set; }
         public DbSet<PlaylistVideos> PlaylistVideos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -25,7 +27,12 @@ namespace Project_Display_MVC.Data
                 new Video { Id=1, Title= "TestVideo1", Beschrijving= "Dit is een beschrijving", Goedgekeurd=false, UploadDatum = new DateTime(2025, 4, 12, 13, 30, 0, DateTimeKind.Utc), VideoPad="/videos/Testvideo1.mp4", StudentId=1},
                  new Video{ Id =2, Title = "TestVideo2", Beschrijving = "Dit is ook een beschrijving", Goedgekeurd = false, UploadDatum = new DateTime(2025, 4, 14, 12, 30, 0, DateTimeKind.Utc), VideoPad = "/videos/Testvideo2.mp4", StudentId=2}
                 );
+
+            modelBuilder.Entity<PlaylistVideos>()
+                .HasKey(pv => new { pv.PlaylistId, pv.VideoId });
         }
+
+        
 
     }
 }

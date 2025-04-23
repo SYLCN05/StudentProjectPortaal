@@ -1,0 +1,23 @@
+﻿
+@model Playlist
+@{
+    ViewData["Title"] = "Admin";
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card shadow" style="margin-left:400px; margin-bottom:10px; ">
+    <h3 style="margin-left:5px;" class="text-light">@Model.Naam</h3>
+    @{
+        foreach(var playlistvideo in Model.PlaylistVideos.OrderBy(pv => pv.Volgorde))
+        {
+            <ul>
+                <li class="text-light">@playlistvideo.Video.Title</li>
+            </ul>
+        }
+    }
+    
+    <div class="btn-group">
+        <a class=" btn btn-primary">bekijken</a>
+        <a class=" btn btn-primary">verwijderen</a>
+    </div>
+</div> 

@@ -60,17 +60,11 @@ namespace Project_Display_MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Playlist");
+                    b.ToTable("Playlists");
                 });
 
             modelBuilder.Entity("Project_Display_MVC.Models.PlaylistVideos", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
                     b.Property<int>("PlaylistId")
                         .HasColumnType("integer");
 
@@ -80,9 +74,7 @@ namespace Project_Display_MVC.Migrations
                     b.Property<int>("Volgorde")
                         .HasColumnType("integer");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("PlaylistId");
+                    b.HasKey("PlaylistId", "VideoId");
 
                     b.HasIndex("VideoId");
 

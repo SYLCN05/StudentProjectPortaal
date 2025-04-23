@@ -1,0 +1,28 @@
+﻿@model CombinePlaylistAndVideosViewModel
+@{
+    ViewData["Title"] = "Video's toevoegen aan playlist";
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4 w-25" style="margin-left:360px;">
+    <h2 class="mb-3">Voeg video's toe aan een playlist</h2>
+
+    <form asp-action="CombinePlaylistsAndVideos" method="post">
+        <div class="mb-3">
+            <label asp-for="PlaylistId" class="form-label">Kies een playlist:</label>
+            <select asp-for="PlaylistId" class="form-select" asp-items="@(new SelectList(Model.Playlisen, "Id", "Naam"))">
+                <option value="">-- Kies een playlist --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Selecteer video's:</label>
+                <label asp-for="GeselecteerdeVideoIds" class="form-label">Kies videos:</label>
+                <select asp-for="GeselecteerdeVideoIds" class="form-select" asp-items="@(new SelectList(Model.AlleVideos, "Id", "Title"))" multiple>
+                    <option value="">-- Kies Videos --</option>
+                </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" >Opslaan</button>
+    </form>
+</div>

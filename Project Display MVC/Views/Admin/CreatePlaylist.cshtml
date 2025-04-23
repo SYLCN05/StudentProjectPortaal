@@ -1,0 +1,14 @@
+﻿
+@model Playlist
+@{
+    ViewData["Title"] = "Admin";
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container d-flex justify-content-center align-content-center w-25" style="margin-left:400px;">
+    <form method="post" asp-controller="Admin" asp-action="CreatePlaylistPost">
+        <label asp-for="Naam"></label>
+        <input asp-for="Naam" class="form-control" type="text" />
+        <input class="btn btn-primary" type="submit" />
+    </form>
+</div>

@@ -27,10 +27,12 @@
         </nav>
     </header>
     <aside >
-        <div class="d-flex h-25 align-items-center flex-column bg-secondary w-25 " style=" position:fixed; max-width:280px; ">
+        <div class="d-flex h-50 align-items-center flex-column bg-secondary w-25 " style=" position:fixed; max-width:280px; ">
             <ul style="list-style-type:none; margin-top:60px; margin-right:40px; position:sticky; top:0;">
                 <a asp-controller="Admin" asp-action="Index"><li class="btn-primary  btn shadow rounded" style="margin-bottom:10px;  width:260px; text-align:center;">Overzicht</li></a>
                 <a asp-controller="Admin" asp-action="Playlist"><li class=" btn-primary btn  shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Playlisten</li></a>
+                <a asp-controller="Admin" asp-action="GoedgekeurdeVideos"><li class="btn-primary btn shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Goedgekeurde Videos</li></a>
+                <a asp-controller="Admin" asp-action="CombinePlaylistsAndVideos"><li class="btn-primary btn shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Videos Toevoegen aan een playlist</li></a>
             </ul>
 
         </div>
