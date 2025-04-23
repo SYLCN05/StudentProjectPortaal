@@ -18,10 +18,10 @@
         foreach (var playlist in Model)
         {
             <div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card shadow" style="margin-left:400px; margin-bottom:10px; ">
-                <h3 style="margin-left:5px;">@playlist.Naam</h3>
+                <h3 style="margin-left:5px;" class="text-light">@playlist.Naam</h3>
                 <div class="btn-group">
-                    <a class=" btn btn-primary">bekijken</a>
-                    <a class=" btn btn-primary" asp-controller="Admin" asp-action="DeletePlaylist" asp-route-id="@playlist.Id">verwijderem</a>
+                    <a class=" btn btn-primary" asp-controller="Admin" asp-action="ViewPlaylist" asp-route-id="@playlist.Id">bekijken</a>
+                    <a class=" btn btn-primary" asp-controller="Admin" asp-action="DeletePlaylist" asp-route-id="@playlist.Id">verwijderen</a>
                 </div>
             </div>
         }
