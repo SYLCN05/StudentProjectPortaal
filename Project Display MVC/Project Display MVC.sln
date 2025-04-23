@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Project Display MVC", "Project Display MVC.csproj", "{2AFCCF1D-6910-487E-8914-082670441026}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Project Display MVC", "Project Display MVC.csproj", "{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{780B24EE-1542-4775-B34B-18A88E00A5DA}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{810265A7-FF89-44BA-99C3-3614F2317712}"
 	ProjectSection(SolutionItems) = preProject
-		.gitignore.txt = .gitignore.txt
+		.gitignore = .gitignore
 	EndProjectSection
 EndProject
 Global
@@ -16,15 +16,15 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2AFCCF1D-6910-487E-8914-082670441026}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2AFCCF1D-6910-487E-8914-082670441026}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2AFCCF1D-6910-487E-8914-082670441026}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2AFCCF1D-6910-487E-8914-082670441026}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {A311F052-141F-471B-A560-8D9B178C6E21}
+		SolutionGuid = {2EA54293-A7C1-430B-A96F-D343297871B8}
 	EndGlobalSection
 EndGlobal

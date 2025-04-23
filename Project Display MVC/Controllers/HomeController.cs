@@ -1,16 +1,23 @@
 using Microsoft.AspNetCore.Mvc;
 using Project_Display_MVC.Models;
+using Project_Display_MVC.Services;
 using System.Diagnostics;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Project_Display_MVC.Controllers
 {
+
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly IMagicLinkService _magicLinkService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, IMagicLinkService magicLinkService)
         {
             _logger = logger;
+            _magicLinkService = magicLinkService;
         }
 
         public IActionResult Index()
@@ -18,15 +25,48 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Login()
         {
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        // [Authorize] werkt nog niet
+        public IActionResult Upload()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View();
         }
+
+        [HttpPost]
+        public async Task<IActionResult> SendMagicLink(string email)
+        {
+            Console.WriteLine("Link is verstuurd");
+            var token = _magicLinkService.GenerateToken(email);
+            var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
+
+            await _magicLinkService.SendMagicLinkAsync(email, callbackUrl);
+
+            return View("LinkVerzonden");
+        }
+
+        public IActionResult VerifyToken(string token)
+        {
+            var principal = _magicLinkService.ValidateToken(token);
+            if (principal == null) return Unauthorized();
+
+            var email = principal.FindFirst(ClaimTypes.Email)?.Value;
+
+            Response.Cookies.Append("auth_token", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false, // alleen true als je HTTPS gebruikt
+                SameSite = SameSiteMode.Strict,
+                Expires = DateTime.UtcNow.AddMinutes(15)
+            });
+
+            return RedirectToAction("Index"); 
+        }
+
+        
+
     }
 }
