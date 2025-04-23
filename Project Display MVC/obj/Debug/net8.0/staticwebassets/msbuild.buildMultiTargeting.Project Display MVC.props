@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Project Display MVC.props" />
-</Project>
