@@ -47,7 +47,7 @@ namespace Project_Display_MVC.Services
             };
 
             using var smtp = new SmtpClient();
-            await smtp.ConnectAsync("localhost", 25, SecureSocketOptions.None); // Papercut
+            await smtp.ConnectAsync("host.docker.internal", 25, SecureSocketOptions.None); // Papercut
             await smtp.SendAsync(message);
             await smtp.DisconnectAsync(true);
         }
