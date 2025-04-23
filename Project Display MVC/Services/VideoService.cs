@@ -37,12 +37,12 @@ namespace Project_Display_MVC.Services
             }
 
             // Valideren van de video type
-            var allowedExtensions = new[] { ".mp4", ".avi", ".mov" };
+            var allowedExtensions = new[] { ".mp4" };
             var fileExtension = Path.GetExtension(videoFile.FileName).ToLower();
             if (!allowedExtensions.Contains(fileExtension))
             {
                 _logger.LogWarning("Verkeerd bestand: {FileExtension}. Toegestaan: {AllowedTypes}", fileExtension, string.Join(", ", allowedExtensions));
-                return (false, "Only MP4, AVI, and MOV files are allowed.", null);
+                return (false, "Alleen Mp4 files.", null);
             }
 
             try
