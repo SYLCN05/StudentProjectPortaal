@@ -1,0 +1,34 @@
+﻿
+@model List<Video>;
+@{
+    ViewData["Title"] = "Goedgekeurde Videos";
+    Layout = "/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{
+    var goedgekeurdeVideos = Model.Where(v => v.Goedgekeurd);
+}
+@{
+    if (goedgekeurdeVideos.Any())
+    {
+        foreach (var video in goedgekeurdeVideos)
+        {
+            <div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card " style="word-wrap:break-word; margin-left:400px; margin-bottom:10px; ">
+                <h3 class="text-light" style="margin-left:5px;">@video.Title</h3>
+                <p class="text-light" style="margin-left:5px;">@video.Beschrijving</p>
+                <div class="btn-group">
+                    <a class="btn btn-primary" asp-controller="Admin" asp-action="ViewVideo" asp-route-id="@video.Id">bekijken</a>
+                    <a class="btn btn-primary" asp-controller="Admin" asp-action="Afkeuren" asp-route-id="@video.Id">afkeuren</a>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="bg-primary w-25 d-flex justify-content-center align-content-center flex-column card " style="word-wrap:break-word; margin-left:400px; margin-bottom:10px; ">
+            <h3 class="text-light" style="margin-left:5px;">Er zijn nog geen goedgekeurde videos</h3>
+           
+        </div>
+    }
+
+}
