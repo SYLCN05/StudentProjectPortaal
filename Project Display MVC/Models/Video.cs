@@ -1,4 +1,6 @@
-﻿namespace Project_Display_MVC.Models
+﻿using System.Text.Json.Serialization;
+
+namespace Project_Display_MVC.Models
 {
     public class Video
     {
@@ -15,7 +17,7 @@
         public Student Student { get; set; }
 
         public string VideoPad { get; set; }
-
+        [JsonIgnore]
         public List<PlaylistVideos> PlaylistVideos { get; set; }
     }
 }

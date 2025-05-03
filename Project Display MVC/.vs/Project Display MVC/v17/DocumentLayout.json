@@ -3,8 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2AFCCF1D-6910-487E-8914-082670441026}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{2AFCCF1D-6910-487E-8914-082670441026}|Project Display MVC.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\api\\displayapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:api\\displayapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:models\\student.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\models\\video.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:models\\video.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\models\\playlistvideos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:models\\playlistvideos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\models\\playlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:models\\playlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\siyar\\source\\repos\\project-display\\project display mvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,15 +50,80 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Student.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Student.cs",
+              "RelativeDocumentMoniker": "Models\\Student.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Student.cs",
+              "RelativeToolTip": "Models\\Student.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-03T16:35:55.559Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PlaylistVideos.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\PlaylistVideos.cs",
+              "RelativeDocumentMoniker": "Models\\PlaylistVideos.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\PlaylistVideos.cs",
+              "RelativeToolTip": "Models\\PlaylistVideos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-03T16:32:22.261Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Video.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Video.cs",
+              "RelativeDocumentMoniker": "Models\\Video.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Video.cs",
+              "RelativeToolTip": "Models\\Video.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-03T16:32:16.372Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Playlist.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Playlist.cs",
+              "RelativeDocumentMoniker": "Models\\Playlist.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Models\\Playlist.cs",
+              "RelativeToolTip": "Models\\Playlist.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-03T16:32:11.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Views\\Home\\Index.cshtml*",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml*",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-19T12:55:55.506Z",
+              "Title": "DisplayAPIController.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\API\\DisplayAPIController.cs",
+              "RelativeDocumentMoniker": "API\\DisplayAPIController.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\API\\DisplayAPIController.cs*",
+              "RelativeToolTip": "API\\DisplayAPIController.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-03T13:39:52.894Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\siyar\\source\\repos\\project-display\\Project Display MVC\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T09:48:44.839Z",
               "EditorCaption": ""
             }
           ]
