@@ -3,9 +3,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Project_Display_MVC.Data;
 using Project_Display_MVC.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Project_Display_MVC.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly DBContextDisplay _context;

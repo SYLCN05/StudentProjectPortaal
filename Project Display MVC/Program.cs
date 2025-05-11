@@ -2,6 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Project_Display_MVC.Data;
 using Project_Display_MVC.Services;  
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,19 +21,45 @@ builder.Services.Configure<Project_Display_MVC.Configuration.JwtSettings>(
     builder.Configuration.GetSection("Jwt")
 );
 
-// ✅ Magic Link Service toevoegen aan DI
+// Magic Link Service toevoegen aan DI
 builder.Services.AddScoped<IMagicLinkService, MagicLinkService>();
 
-// ✅ Cookie-authenticatie instellen
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
+// Cookie-authenticatie instellen
+builder.Services.AddAuthentication("Bearer")
+    .AddJwtBearer("Bearer", options =>
     {
-        options.LoginPath = "/Home/Index"; // optioneel, bepaalt waar je gebruiker naartoe gaat als ze niet ingelogd zijn
-        options.Cookie.Name = "auth_token"; // naam van de cookie
-        options.Cookie.HttpOnly = true; // maakt de cookie niet beschikbaar voor JavaScript
-        options.Cookie.SameSite = SameSiteMode.Strict; // zorgt voor striktere beveiliging
-        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // alleen verzenden via https als dat het geval is
+        var jwtSettings = builder.Configuration.GetSection("Jwt").Get<Project_Display_MVC.Configuration.JwtSettings>();
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(jwtSettings.Secret)),
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            ClockSkew = TimeSpan.Zero
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnChallenge = context =>
+            {
+                context.Response.Redirect("/AccesDenied");
+                return Task.CompletedTask;
+            },
+
+            OnForbidden = context =>
+            {
+                context.Response.Redirect("/AccesDenied");
+                return Task.CompletedTask;
+            },
+
+            OnAuthenticationFailed = context =>
+            {
+                context.Response.Redirect("/AccesDenied");
+                return Task.CompletedTask;
+            }
+        };
     });
+
 
 var app = builder.Build();
 
@@ -45,8 +75,10 @@ app.UseStaticFiles();
 app.MapControllers();
 app.UseRouting();
 
+app.UseMiddleware<JwtCookieMiddleware>();
 app.UseAuthentication(); 
 app.UseAuthorization();
+
 
 app.MapControllerRoute(
     name: "default",
