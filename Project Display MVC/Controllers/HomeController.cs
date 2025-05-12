@@ -4,6 +4,8 @@ using Project_Display_MVC.Services;
 using System.Diagnostics;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Project_Display_MVC.Data;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Project_Display_MVC.Controllers
@@ -13,11 +15,14 @@ namespace Project_Display_MVC.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IMagicLinkService _magicLinkService;
-
-        public HomeController(ILogger<HomeController> logger, IMagicLinkService magicLinkService)
+        private readonly IWebHostEnvironment _environment;
+        private readonly DBContextDisplay _context;
+        public HomeController(ILogger<HomeController> logger, IMagicLinkService magicLinkService, IWebHostEnvironment environment, DBContextDisplay context)
         {
             _logger = logger;
             _magicLinkService = magicLinkService;
+            _environment = environment;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -67,6 +72,40 @@ namespace Project_Display_MVC.Controllers
         }
 
         
+        public async Task<IActionResult> VideosOverzicht()
+        {
+            var videos = await _context.Videos
+                .Include(v => v.Student)
+                .ToListAsync();
+            return View(videos);
+        }
 
+        public async Task<IActionResult> BekijkenVideo(int id)
+        {
+            var video = await _context.Videos
+                .Include(v => v.Student)
+                .FirstOrDefaultAsync(v => v.Id == id);
+
+            if(video == null)
+            {
+                return NotFound();
+            }
+
+            return View(video);
+        }
+
+        public async Task<IActionResult> StreamVideo(string path)
+        {
+            path = path.TrimStart('/');
+
+            var fullpath = Path.Combine(_environment.WebRootPath, path);
+
+            if (!System.IO.File.Exists(fullpath))
+            {
+                return NotFound();
+            }
+
+            return PhysicalFile(fullpath, "video/mp4", enableRangeProcessing: true);
+        }
     }
 }
