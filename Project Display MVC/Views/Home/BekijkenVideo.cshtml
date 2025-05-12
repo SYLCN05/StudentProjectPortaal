@@ -1,0 +1,21 @@
+﻿@model Video
+
+@{
+    ViewData["Title"] = "Video bekijken";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container d-flex flex-column justify-content-center" style="word-wrap:break-word;">
+    <h2>@Model.Title</h2>
+
+
+    <video width="640" controls>
+        <source src="@Url.Action("StreamVideo", "Home", new { Path = Model.VideoPad})" type="video/mp4">
+        Je browser ondersteunt deze video niet.
+    </video>
+    <br />
+    <br />
+    <p class="w-50 ">@Model.Beschrijving</p>
+    <h5>@Model.Student.Email</h5>
+</div>
+
