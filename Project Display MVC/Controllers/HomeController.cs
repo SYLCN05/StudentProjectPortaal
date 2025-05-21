@@ -17,12 +17,14 @@ namespace Project_Display_MVC.Controllers
         private readonly IMagicLinkService _magicLinkService;
         private readonly IWebHostEnvironment _environment;
         private readonly DBContextDisplay _context;
-        public HomeController(ILogger<HomeController> logger, IMagicLinkService magicLinkService, IWebHostEnvironment environment, DBContextDisplay context)
+        private readonly VideoService _videoService;
+        public HomeController(ILogger<HomeController> logger, IMagicLinkService magicLinkService, IWebHostEnvironment environment, DBContextDisplay context, VideoService videoService)
         {
             _logger = logger;
             _magicLinkService = magicLinkService;
             _environment = environment;
             _context = context;
+            _videoService = videoService;
         }
 
         public IActionResult Index()
@@ -35,9 +37,29 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
-        // [Authorize] werkt nog niet
         public IActionResult Upload()
         {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Upload(IFormFile videoFile, string title, string beschrijving, int studentId) //Upload video proces
+        {
+            if (!ModelState.IsValid)
+            {
+                return View();
+            }
+
+            var (success, errorMessage, video) = await _videoService.UploadVideoAsync(videoFile, title, beschrijving, studentId);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] = "Video succesvol geupload.";
+                return RedirectToAction("VideosOverzicht");
+            }
+
+            ModelState.AddModelError(string.Empty, errorMessage);
             return View();
         }
 

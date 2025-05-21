@@ -19,6 +19,7 @@ builder.Services.Configure<Project_Display_MVC.Configuration.JwtSettings>(
 
 // ✅ Magic Link Service toevoegen aan DI
 builder.Services.AddScoped<IMagicLinkService, MagicLinkService>();
+builder.Services.AddScoped<VideoService>(); // DI voor de VideoService
 
 // ✅ Cookie-authenticatie instellen
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
