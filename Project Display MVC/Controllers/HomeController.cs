@@ -37,7 +37,14 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
+        [Authorize(Roles = "Admin,Student")]
         public IActionResult Upload()
+        {
+            return View();
+        }
+
+        [Route("AccesDenied")]
+        public IActionResult AccesDenied()
         {
             return View();
         }
@@ -66,13 +73,21 @@ namespace Project_Display_MVC.Controllers
         [HttpPost]
         public async Task<IActionResult> SendMagicLink(string email)
         {
-            Console.WriteLine("Link is verstuurd");
-            var token = _magicLinkService.GenerateToken(email);
-            var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
+            try
+            {
+                var token = _magicLinkService.GenerateToken(email);
+                var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
 
-            await _magicLinkService.SendMagicLinkAsync(email, callbackUrl);
+                await _magicLinkService.SendMagicLinkAsync(email, callbackUrl);
 
-            return View("LinkVerzonden");
+                return View("LinkVerzonden");
+            }
+            catch (ApplicationException ex)
+            {
+                // Voeg foutmelding toe aan het model zodat het zichtbaar is in de view
+                ModelState.AddModelError(string.Empty, ex.InnerException?.Message ?? ex.Message);
+                return View("Login");
+            }
         }
 
         public IActionResult VerifyToken(string token)

@@ -24,9 +24,12 @@
                                 <span class="visually-hidden">(current)</span>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Upload">Uploaden Project</a>
                         </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Home" asp-action="Login">Inloggen</a>
                         </li>
