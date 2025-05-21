@@ -47,7 +47,6 @@ namespace Project_Display_MVC.Controllers
         {
             try
             {
-                Console.WriteLine("Link is verstuurd");
                 var token = _magicLinkService.GenerateToken(email);
                 var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
 
