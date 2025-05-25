@@ -51,22 +51,19 @@ namespace Project_Display_MVC.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Upload(IFormFile videoFile, string title, string beschrijving, int studentId) //Upload video proces
+        public async Task<IActionResult> Upload(IFormFile videoFile, string title, string beschrijving, int studentId)
         {
-            if (!ModelState.IsValid)
-            {
-                return View();
-            }
-
             var (success, errorMessage, video) = await _videoService.UploadVideoAsync(videoFile, title, beschrijving, studentId);
 
             if (success)
             {
-                TempData["SuccessMessage"] = "Video succesvol geupload.";
-                return RedirectToAction("VideosOverzicht");
+                TempData["SuccessMessage"] = "Je video is succesvol geüpload en wacht op goedkeuring.";
+                TempData["MessageType"] = "success";
+                return View();
             }
 
-            ModelState.AddModelError(string.Empty, errorMessage);
+            TempData["ErrorMessage"] = errorMessage;
+            TempData["MessageType"] = "danger";
             return View();
         }
 

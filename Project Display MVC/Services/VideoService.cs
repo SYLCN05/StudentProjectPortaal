@@ -1,10 +1,10 @@
-﻿// Services/VideoService.cs
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Project_Display_MVC.Data;
 using Project_Display_MVC.Models;
 using System;
 using System.IO;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Project_Display_MVC.Services
 {
@@ -23,39 +23,59 @@ namespace Project_Display_MVC.Services
 
         public async Task<(bool Success, string ErrorMessage, Video Video)> UploadVideoAsync(IFormFile videoFile, string title, string beschrijving, int studentId)
         {
-            // Valideren van de inputs van de video
+            // Validatie studentId
+            if (!await _context.Studenten.AnyAsync(s => s.Id == studentId))
+            {
+                _logger.LogWarning("Ongeldige studentId: {StudentId}", studentId);
+                return (false, "Ongeldige student. Neem contact op met de beheerder.", null);
+            }
+
+            // Validatie titel
+            if (string.IsNullOrWhiteSpace(title))
+            {
+                _logger.LogWarning("Titel is leeg");
+                return (false, "Vul de projectnaam in.", null);
+            }
+
+            // Validatie beschrijving
+            if (string.IsNullOrWhiteSpace(beschrijving))
+            {
+                _logger.LogWarning("Beschrijving is leeg");
+                return (false, "Vul de beschrijving in.", null);
+            }
+
+            // Validatie videobestand
             if (videoFile == null || videoFile.Length == 0)
             {
-                _logger.LogWarning("Geen video bestand");
-                return (false, "Please select a video file to upload.", null);
+                _logger.LogWarning("Geen videobestand geselecteerd");
+                return (false, "Selecteer een videobestand.", null);
             }
 
-            if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(beschrijving))
+            // Validatie bestandstype (alleen MP4)
+            if (videoFile.ContentType != "video/mp4")
             {
-                _logger.LogWarning("Titel of beschrijving leeg");
-                return (false, "Title and description are required.", null);
+                _logger.LogWarning("Verkeerd bestandstype: {ContentType}", videoFile.ContentType);
+                return (false, "Alleen MP4-bestanden zijn toegestaan.", null);
             }
 
-            // Valideren van de video type
-            var allowedExtensions = new[] { ".mp4" };
-            var fileExtension = Path.GetExtension(videoFile.FileName).ToLower();
-            if (!allowedExtensions.Contains(fileExtension))
+            // Validatie bestandsgrootte (max 100 MB)
+            if (videoFile.Length > 100 * 1024 * 1024)
             {
-                _logger.LogWarning("Verkeerd bestand: {FileExtension}. Toegestaan: {AllowedTypes}", fileExtension, string.Join(", ", allowedExtensions));
-                return (false, "Alleen Mp4 files.", null);
+                _logger.LogWarning("Bestand te groot: {FileSize} bytes", videoFile.Length);
+                return (false, "Bestand is te groot (max 100 MB).", null);
             }
 
             try
             {
-                // Video file opslaan
+                // Video opslaan
                 var videoPath = await SaveVideoFileAsync(videoFile);
                 if (string.IsNullOrEmpty(videoPath))
                 {
                     _logger.LogError("Video opslaan mislukt");
-                    return (false, "Failed to save the video file.", null);
+                    return (false, "Kon het videobestand niet opslaan.", null);
                 }
 
-                // Nieuwe video entry maken
+                // Video object aanmaken
                 var video = new Video
                 {
                     Title = title,
@@ -66,21 +86,17 @@ namespace Project_Display_MVC.Services
                     VideoPad = videoPath
                 };
 
-                // Toevoegen aan de database
-                _logger.LogInformation("Video toevoegen: Titel={Title}, StudentId={StudentId}", video.Title, video.StudentId);
+                // Opslaan in database
                 _context.Videos.Add(video);
-
-                // Veranderingen opslaan naar de database
-                _logger.LogInformation("Database opslaan");
                 await _context.SaveChangesAsync();
-                _logger.LogInformation("Video opgeslagen Id={VideoId}", video.Id);
+                _logger.LogInformation("Video opgeslagen: Id={VideoId}, Titel={Title}", video.Id, video.Title);
 
                 return (true, null, video);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Fout bij video upload database");
-                return (false, $"An error occurred while uploading the video: {ex.Message}", null);
+                _logger.LogError(ex, "Fout bij video-upload");
+                return (false, "Fout bij het uploaden van de video.", null);
             }
         }
 
@@ -91,24 +107,24 @@ namespace Project_Display_MVC.Services
                 var videosFolder = Path.Combine(_environment.WebRootPath, "videos");
                 if (!Directory.Exists(videosFolder))
                 {
-                    _logger.LogInformation("Videos map maken: {VideosFolder}", videosFolder);
                     Directory.CreateDirectory(videosFolder);
+                    _logger.LogInformation("Videos map aangemaakt: {VideosFolder}", videosFolder);
                 }
 
                 var uniqueFileName = $"{Guid.NewGuid()}_{Path.GetFileName(videoFile.FileName)}";
                 var filePath = Path.Combine(videosFolder, uniqueFileName);
 
-                _logger.LogInformation("Video opslaan: {FilePath}", filePath);
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     await videoFile.CopyToAsync(stream);
                 }
 
+                _logger.LogInformation("Video opgeslagen: {FilePath}", filePath);
                 return $"/videos/{uniqueFileName}";
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Fout bij video opslaan");
+                _logger.LogError(ex, "Fout bij opslaan videobestand");
                 return null;
             }
         }

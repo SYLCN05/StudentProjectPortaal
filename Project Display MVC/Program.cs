@@ -64,7 +64,7 @@ builder.Services.AddAuthentication("Bearer")
 // Kestrel is om de maximale grootte (eigenlijk verzoek) te verhogen naar 100 MB
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.Limits.MaxRequestBodySize = 1024 * 1024 * 100; // 100 MB
+    options.Limits.MaxRequestBodySize = 1024 * 1024 * 100; 
 });
 
 var app = builder.Build();
