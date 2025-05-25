@@ -37,7 +37,7 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
-        //[Authorize(Roles = "Admin,Student")]
+        [Authorize(Roles = "Admin,Student")]
         public IActionResult Upload()
         {
             return View();

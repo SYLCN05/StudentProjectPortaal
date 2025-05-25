@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace Project_Display_MVC.Controllers
 {
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly DBContextDisplay _context;
