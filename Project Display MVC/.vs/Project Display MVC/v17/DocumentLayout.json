@@ -1,54 +1,18 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\",
+  "WorkspaceRootPath": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project-display\\project display mvc\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project-display\\project display mvc\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\services\\videoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:services\\videoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\home\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\home\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\admin\\viewvideo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\admin\\viewvideo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\home\\videosoverzicht.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\home\\videosoverzicht.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\data\\dbcontextdisplay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:data\\dbcontextdisplay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\models\\video.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:models\\video.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project display mvc\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|c:\\users\\harun\\mydocuments\\comaker\\project-display\\project display mvc\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F60F32BC-5C0F-4642-97C8-4D68D550DCE3}|Project Display MVC.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,8 +22,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Program.cs*",
+              "RelativeToolTip": "Program.cs*",
+              "ViewState": "AgIAADEAAAAAAAAAAAAIwD8AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-25T15:31:50.232Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-25T15:24:51.114Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
@@ -94,149 +84,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-05-20T11:05:49.688Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ViewVideo.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Admin\\ViewVideo.cshtml",
-              "RelativeDocumentMoniker": "Views\\Admin\\ViewVideo.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Admin\\ViewVideo.cshtml",
-              "RelativeToolTip": "Views\\Admin\\ViewVideo.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-20T11:02:54.905Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T09:50:00.806Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Controllers\\HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\project-display\\Project Display MVC\\Controllers\\HomeController.cs",
               "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAgwD4AAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAABoAAAAAAAAAAAAtwCcAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-14T09:40:32.961Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "VideoService.cs",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Services\\VideoService.cs",
-              "RelativeDocumentMoniker": "Services\\VideoService.cs",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Services\\VideoService.cs",
-              "RelativeToolTip": "Services\\VideoService.cs",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAmwGwAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T09:36:05.936Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Upload.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\Upload.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Upload.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\Upload.cshtml",
-              "RelativeToolTip": "Views\\Home\\Upload.cshtml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAmwBEAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-14T09:49:24.575Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "VideosOverzicht.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\VideosOverzicht.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\VideosOverzicht.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\VideosOverzicht.cshtml",
-              "RelativeToolTip": "Views\\Home\\VideosOverzicht.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-20T11:02:49.989Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Error.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Shared\\Error.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Shared\\Error.cshtml",
-              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-20T11:02:47.257Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\_ViewStart.cshtml",
-              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\_ViewStart.cshtml",
-              "RelativeToolTip": "Views\\_ViewStart.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-20T11:02:45.688Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "DBContextDisplay.cs",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Data\\DBContextDisplay.cs",
-              "RelativeDocumentMoniker": "Data\\DBContextDisplay.cs",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Data\\DBContextDisplay.cs",
-              "RelativeToolTip": "Data\\DBContextDisplay.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T09:35:54.876Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Video.cs",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Models\\Video.cs",
-              "RelativeDocumentMoniker": "Models\\Video.cs",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Models\\Video.cs",
-              "RelativeToolTip": "Models\\Video.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-14T09:35:59.262Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Harun\\Mydocuments\\CoMaker\\Project Display MVC\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-19T12:55:55.506Z"
             }
           ]
         }
