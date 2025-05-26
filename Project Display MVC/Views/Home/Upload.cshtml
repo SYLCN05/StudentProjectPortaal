@@ -1,17 +1,95 @@
 ﻿@{
-    ViewData["Title"] = "Upload";
+    ViewData["Title"] = "Video Uploaden";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<head>
 
-</head>
-<div class="container w-75 d-flex justify-content-center align-items-center flex-column bg-primary-subtle" style="height:700px; margin-top:50px;">
-    <h2 class="text-dark" style="position:relative">Upload Video</h2>
-    <label class="text-dark"></label>
-    <label class="text-dark">Naam van het project</label>
-    <input class="form-control w-75 m-5 mt-2 mb-2 " type="tekst" placeholder="Naam" />
-    <label class="text-dark">Beschrijving van het project</label>
-    <textarea class="form-control w-75 m-5 mt-2 mb-2" rows="4" placeholder="Beschrijving..."></textarea>
-    <label class="text-dark">Kies een bestand</label>
-    <input class="form-control w-75 m-5 mt-2 mb-2 " type="file" />
-    <input type="button" class="btn btn-primary m-5 w-25" value="Upload" />
+<div class="container d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 100px);">
+    <div class="row justify-content-center w-100">
+        <!-- Hier breedte van Upload projectvideo sectie voor als het te groot is (voor later (col-lg-9)) -->
+        <div class="col-md-12 col-lg-9">
+            <div class="card shadow-lg" style="border-radius: 15px;">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">Upload Projectvideo</h2>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <div class="mb-4">
+                            <input id="title" class="form-control form-control-lg" name="title" placeholder="Projectnaam" />
+                        </div>
+                        <div class="mb-4">
+                            <textarea id="description" class="form-control form-control-lg" rows="5" name="beschrijving" placeholder="Beschrijving"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <input class="form-control form-control-lg" type="file" name="videoFile" id="videoFile" accept=".mp4" />
+                            <small class="form-text text-muted">Max 100 MB, MP4.</small>
+                        </div>
+                        <input type="hidden" name="studentId" value="1" />
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Uploaden</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- Modal voor succes/fout meldingen (popups) -->
+@if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null)
+{
+    var message = TempData["SuccessMessage"] ?? TempData["ErrorMessage"];
+    var isSuccess = TempData["MessageType"]?.ToString() == "success";
+    var modalId = $"modal_{Guid.NewGuid().ToString("N")}";
+
+    <div class="modal fade" id="@modalId" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header @(isSuccess ? "bg-success" : "bg-danger") text-white">
+                    <h5 class="modal-title">@(isSuccess ? "Succes" : "Fout")</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">@message</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Sluiten</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            new bootstrap.Modal(document.getElementById('@modalId')).show();
+        @if (isSuccess)
+        {
+            @:setTimeout(() => window.location.href = '@Url.Action("VideosOverzicht", "Home")', 3000);
+        }
+        });
+    </script>
+}
+
+<!-- Client side validatie bestandsgrootte, maxgrootte staat in Program.cs-->
+<script>
+    document.getElementById('videoFile').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (file && file.size > 100 * 1024 * 1024) {
+            e.target.value = '';
+            const modalId = 'sizeError';
+            document.body.insertAdjacentHTML('beforeend', `
+                <div class="modal fade" id="${modalId}" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title">Fout</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">Bestand is te groot (max 100 MB).</div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Sluiten</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`);
+            const modal = new bootstrap.Modal(document.getElementById(modalId));
+            modal.show();
+            document.getElementById(modalId).addEventListener('hidden.bs.modal', () => modal._element.remove());
+        }
+    });
+</script>

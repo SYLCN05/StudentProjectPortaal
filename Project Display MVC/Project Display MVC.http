@@ -1,0 +1,13 @@
+﻿@Project Display MVC_HostAddress = https://localhost:7264
+@Project_Display_MVC_HostAddress = https://localhost:7264
+
+
+
+
+GET {{Project_Display_MVC_HostAddress}}/api/display/GetPlaylistVideos
+
+###
+
+GET {{Project_Display_MVC_HostAddress}}/api/display/4
+
+###

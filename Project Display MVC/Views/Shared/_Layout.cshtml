@@ -19,19 +19,22 @@
                 <div class="collapse navbar-collapse" id="navbarColor03">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" href="#">
+                            <a class="nav-link active" asp-asp-controller="Home" asp-action="Index">
                                 Home
                                 <span class="visually-hidden">(current)</span>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Uploaden Project</a>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Upload">Uploaden Project</a>
                         </li>
-                        @*<li class="nav-item">
-                            <a class="nav-link" href="#">Pricing</a>
-                        </li>
+                        }
                         <li class="nav-item">
-                            <a class="nav-link" href="#">About</a> *@
+                            <a class="nav-link" asp-controller="Home" asp-action="Login">Inloggen</a>
+                        </li>
+                        @* <li class="nav-item">
+                            <a class="nav-link" href="#">About</a> *@ 
                     </ul>
                     <form class="d-flex">
                         <input class="form-control me-sm-2" type="search" placeholder="Zoeken">
@@ -47,11 +50,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - Project_Display_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
+   
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

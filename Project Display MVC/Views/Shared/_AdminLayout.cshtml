@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/css/BootswatchTheme.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Project_Display_MVC.styles.css" asp-append-version="true" />
+    <style>
+        html, body {
+            overflow-x: hidden; /* voor de scrollbar width*/
+           
+        }
+
+    </style>
+</head>
+<body>
+    <header class="w-100 d-flex justify-content-center align-content-center bg-primary" >
+        <nav>
+        <a asp-controller="Home" asp-action="Index"><img src="~/img/Windesheim_logo.png" style="max-width:140px; max-height:140px; position:relative; right:590px; top:20px;"  /></a>
+        <ul class="d-flex flex-row " style="list-style-type:none;">
+                <li style="margin-left:20px">item1</li>
+                <li style="margin-left:20px">item2</li>
+                <li style="margin-left:20px">item3</li>
+        </ul>
+        </nav>
+    </header>
+    <aside >
+        <div class="d-flex h-50 align-items-center flex-column bg-secondary w-25 " style=" position:fixed; max-width:280px; ">
+            <ul style="list-style-type:none; margin-top:60px; margin-right:40px; position:sticky; top:0;">
+                <a asp-controller="Admin" asp-action="Index"><li class="btn-primary  btn shadow rounded" style="margin-bottom:10px;  width:260px; text-align:center;">Overzicht</li></a>
+                <a asp-controller="Admin" asp-action="Playlist"><li class=" btn-primary btn  shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Playlisten</li></a>
+                <a asp-controller="Admin" asp-action="GoedgekeurdeVideos"><li class="btn-primary btn shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Goedgekeurde Videos</li></a>
+                <a asp-controller="Admin" asp-action="CombinePlaylistsAndVideos"><li class="btn-primary btn shadow rounded" style="margin-bottom:10px; width:260px; text-align:center;">Videos Toevoegen aan een playlist</li></a>
+            </ul>
+
+        </div>
+    </aside>
+
+    <div class="d-inline-block " style="position:relative; left:240px;  width:120%; margin-top:10px; " >
+        @RenderBody()
+    </div>
+</body>
+</html>

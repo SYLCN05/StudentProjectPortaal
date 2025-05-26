@@ -1,15 +1,24 @@
 ﻿@{
     ViewData["Title"] = "Login";
 }
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p>@error.ErrorMessage</p>
+        }
+    </div>
+}
 <head>
 
 </head>
-<form method="post" asp-action="">
+<form method="post" asp-action="SendMagicLink">
     <div class="container w-75 d-flex justify-content-center align-items-center flex-column bg-primary-subtle rounded shadow" style="height:700px; margin-top:50px;">
         <img src="https://placehold.co/100x100" style="position:relative; bottom:80px; right:380px;" />
         <h2 class="text-dark" style="font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Student Login</h2>
         <label class="text-dark"></label>
-        <input class="form-control w-75 m-5 " type="email" placeholder="V.B. s123456@student.windesheim.nl" />
-        <input type="button" class="btn btn-primary m-5 w-25" value="Login" />
+        <input class="form-control w-75 m-5 " type="email" name="email" placeholder="V.B. s123456@student.windesheim.nl" />
+        <input type="submit" class="btn btn-primary m-5 w-25" value="Login" />
     </div>
 </form>
