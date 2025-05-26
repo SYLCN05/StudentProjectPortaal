@@ -37,7 +37,7 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
-        [Authorize(Roles = "Admin,Student")]
+        //[Authorize(Roles = "Admin,Student")]
         public IActionResult Upload()
         {
             return View();
@@ -112,6 +112,24 @@ namespace Project_Display_MVC.Controllers
                 .Include(v => v.Student)
                 .ToListAsync();
             return View(videos);
+        }
+
+        //ZoekBalk functionaliteit in de VideosOverzicht pagina (Geen aparte Service van gemaakt nog omdat het te minimaal/klein is in functionaliteit)
+        [HttpGet]
+        public async Task<IActionResult> SearchVideos(string search)
+        {
+            var query = _context.Videos
+                .Include(v => v.Student)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(v => v.Title.ToLower().Contains(search.ToLower()));
+                ViewData["SearchTerm"] = search;
+            }
+
+            var videos = await query.ToListAsync();
+            return View("VideosOverzicht", videos);
         }
 
         public async Task<IActionResult> BekijkenVideo(int id)

@@ -1,35 +1,37 @@
-﻿@{
+﻿@model List<Video>
+@{
     ViewData["Title"] = "Videos overzicht";
     Layout = "/Views/Shared/_Layout.cshtml";
-
 }
-@model List<Video>
-@{
-    var goedgekeurdeVideos = Model.Where(v => v.Goedgekeurd).ToList();
-    if (Model.Count >= 1 )
-    {
 
-        foreach(var videorow in goedgekeurdeVideos.Chunk(3))
+<div class="container mt-5">
+    <!-- ZoekBalk -->
+    <form method="get" asp-action="SearchVideos" asp-controller="Home" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Zoek op titel..." value="@ViewData["SearchTerm"]" />
+            <button type="submit" class="btn btn-primary">Zoeken</button>
+        </div>
+    </form>
+
+    <!-- Lijst met (nu nog) random video's -->
+    @{
+        var goedgekeurdeVideos = Model.Where(v => v.Goedgekeurd).ToList();
+        if (goedgekeurdeVideos.Any())
         {
-            <div class="container" style="display:flex; justify-content:space-around; gap:20px; margin-top:100px; padding-bottom:20px; flex-direction:row;">
-                @foreach (var video in videorow)
-                {
-
-                    <div class="card rounded" style="padding-left:100px; padding-right:100px; padding-bottom:20px; padding-top:5px; max-width:40%; max-height:40%;">
-                        <h4 style="overflow-wrap:break-word;">@video.Title</h4>
-                        <img src="https://placehold.co/80x50" />
-                        <p style="overflow-wrap:normal"> Geupload door: @video.Student.Email</p>
-                        <a class="btn btn-primary" asp-controller="Home" asp-action="BekijkenVideo" asp-route-id="@video.Id">Bekijken</a>
-                    </div>
-
-
-                }
-            </div>
+            foreach (var videorow in goedgekeurdeVideos.Chunk(3))
+            {
+                <div class="container" style="display:flex; justify-content:space-around; gap:20px; margin-top:100px; padding-bottom:20px; flex-direction:row;">
+                    @foreach (var video in videorow)
+                    {
+                        <div class="card rounded" style="padding-left:100px; padding-right:100px; padding-bottom:20px; padding-top:5px; max-width:40%; max-height:40%;">
+                            <h4 style="overflow-wrap:break-word;">@video.Title</h4>
+                            <img src="https://placehold.co/80x50" />
+                            <p style="overflow-wrap:normal"> Geupload door: @video.Student.Email</p>
+                            <a class="btn btn-primary" asp-controller="Home" asp-action="BekijkenVideo" asp-route-id="@video.Id">Bekijken</a>
+                        </div>
+                    }
+                </div>
+            }
         }
-      
-     
     }
-  
-}
-
-
+</div>
