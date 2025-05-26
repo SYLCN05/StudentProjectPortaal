@@ -25,6 +25,5 @@ logs/
 **/logs/
 **/temp/
 
-
-# andere
+#andere
 **/appsettings.json
