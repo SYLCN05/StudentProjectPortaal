@@ -3,27 +3,28 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Upload Projectvideo</h4>
+<div class="container d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 100px);">
+    <div class="row justify-content-center w-100">
+        <!-- Hier breedte van Upload projectvideo sectie voor als het te groot is (voor later (col-lg-9)) -->
+        <div class="col-md-12 col-lg-9">
+            <div class="card shadow-lg" style="border-radius: 15px;">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">Upload Projectvideo</h2>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-5">
                     <form asp-action="Upload" method="post" enctype="multipart/form-data" id="uploadForm">
-                        <div class="mb-3">
-                            <input id="title" class="form-control" name="title" placeholder="Projectnaam" />
+                        <div class="mb-4">
+                            <input id="title" class="form-control form-control-lg" name="title" placeholder="Projectnaam" />
                         </div>
-                        <div class="mb-3">
-                            <textarea id="description" class="form-control" rows="3" name="beschrijving" placeholder="Beschrijving"></textarea>
+                        <div class="mb-4">
+                            <textarea id="description" class="form-control form-control-lg" rows="5" name="beschrijving" placeholder="Beschrijving"></textarea>
                         </div>
-                        <div class="mb-3">
-                            <input class="form-control" type="file" name="videoFile" id="videoFile" accept=".mp4" />
+                        <div class="mb-4">
+                            <input class="form-control form-control-lg" type="file" name="videoFile" id="videoFile" accept=".mp4" />
                             <small class="form-text text-muted">Max 100 MB, MP4.</small>
                         </div>
                         <input type="hidden" name="studentId" value="1" />
-                        <button type="submit" class="btn btn-primary w-100">Uploaden</button>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Uploaden</button>
                     </form>
                 </div>
             </div>
