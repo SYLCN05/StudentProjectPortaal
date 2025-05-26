@@ -146,7 +146,7 @@ namespace Project_Display_MVC.Controllers
             return View(video);
         }
 
-        public async Task<IActionResult> StreamVideo(string path)
+        public async Task<IActionResult> BekijkenVideoAfspelen(string path)
         {
             path = path.TrimStart('/');
 
