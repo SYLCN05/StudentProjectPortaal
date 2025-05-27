@@ -1,5 +1,7 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
+    @model List<Video>
+
 }
 
 <div class="container">
@@ -26,7 +28,7 @@
         </div>
     </div>
 
-    <!-- Video Overzicht Section -->
+    <!-- Video overzicht sectie (met 3 random videos) -->
     <div class="row mt-5">
         <div class="col-12">
             <h2 class="text-center fw-bold">Video Overzicht</h2>
@@ -34,41 +36,27 @@
         </div>
     </div>
 
-    <div class="row">
-        <!-- Video 1 -->
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm">
-                <img src="https://placehold.co/316x316" class="card-img-top" alt="Video 1 Thumbnail">
-                <div class="card-body">
-                    <h5 class="card-title">Titel van de Video 1</h5>
-                    <p class="card-text">Een korte beschrijving van wat deze video inhoudt.</p>
-                    <a href="#" class="btn btn-primary">Afspelen</a>
+    <div class="container" style="display:flex; justify-content:space-around; gap:20px; margin-top:50px; padding-bottom:20px; flex-direction:row;">
+        @if (Model.Any())
+        {
+            @foreach (var video in Model)
+            {
+                <div class="card rounded" style="padding: 15px; max-width:30%; overflow:visible;">
+                    <h4 style="overflow-wrap:break-word; margin-bottom: 10px;">@video.Title</h4>
+                    <video style="width:100%; height:auto; display:block;" preload="metadata" class="rounded mb-2" onerror="this.poster='https://placehold.co/80x50?text=Video+Error';">
+                        <source src="@Url.Action("StreamVideo", "Admin", new { Path = video.VideoPad })" type="video/mp4">
+                        Je browser ondersteunt deze video niet.
+                    </video>
+                    <p style="overflow-wrap: normal; margin-bottom: 10px;">Geupload door: @video.Student.Email</p>
+                    <a class="btn btn-primary" asp-controller="Home" asp-action="BekijkenVideo" asp-route-id="@video.Id">Bekijken</a>
                 </div>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info text-center w-100">
+                <p>Geen goedgekeurde video's beschikbaar.</p>
             </div>
-        </div>
-
-        <!-- Video 2 -->
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm">
-                <img src="https://placehold.co/316x316" class="card-img-top" alt="Video 2 Thumbnail">
-                <div class="card-body">
-                    <h5 class="card-title">Titel van de Video 2</h5>
-                    <p class="card-text">Een korte beschrijving van wat deze video inhoudt.</p>
-                    <a href="#" class="btn btn-primary">Afspelen</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Video 3 -->
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm">
-                <img src="https://placehold.co/316x316" class="card-img-top" alt="Video 3 Thumbnail">
-                <div class="card-body">
-                    <h5 class="card-title">Titel van de Video 3</h5>
-                    <p class="card-text">Een korte beschrijving van wat deze video inhoudt.</p>
-                    <a href="#" class="btn btn-primary">Afspelen</a>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </div>

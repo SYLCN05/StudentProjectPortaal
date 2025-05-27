@@ -27,9 +27,15 @@ namespace Project_Display_MVC.Controllers
             _videoService = videoService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var randomVideos = await _context.Videos
+                .Include(v => v.Student)
+                .Where(v => v.Goedgekeurd)
+                .OrderBy(x => Guid.NewGuid())
+                .Take(3)
+                .ToListAsync();
+            return View(randomVideos);
         }
 
         public IActionResult Login()
