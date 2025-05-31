@@ -15,11 +15,14 @@ namespace Project_Display_MVC.Services
     {
         private readonly string _secret;
 
+        // Dit haalt de jwt key uit de config
         public MagicLinkService(IOptions<Configuration.JwtSettings> jwtOptions)
         {
-            _secret = jwtOptions.Value.Secret 
-                ?? throw new ArgumentNullException(nameof(jwtOptions.Value.Secret), "JWT secret is missing from configuration.");
+            _secret = jwtOptions.Value.Secret
+                ?? throw new ArgumentNullException(nameof(jwtOptions.Value.Secret), "Jwt key ontbreekt");
         }
+
+        // Genereert een jwt token op basis van het ingevulde e-mailadres
         public string GenerateToken(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -30,6 +33,10 @@ namespace Project_Display_MVC.Services
                 var tokenHandler = new JwtSecurityTokenHandler();
                 var key = Encoding.ASCII.GetBytes(_secret);
 
+                // bepaalt de rol op basis van welk email adres is ingevuld
+                // @windesheim.nl = beheerder
+                // @student.windesheim.nl = student
+                // Andere emailadressen worden geweigerd
                 string role = email switch
                 {
                     string e when e.EndsWith("@windesheim.nl", StringComparison.OrdinalIgnoreCase)
@@ -43,13 +50,15 @@ namespace Project_Display_MVC.Services
 
                 if (role == "Forbidden")
                     throw new UnauthorizedAccessException("Ongeldig e-mailadres. Alleen geldige Windesheim e-mails zijn toegestaan.");
-
+ 
+                // informatie van de gebruiker voor de token payload (rol en email)
                 var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Email, email),
                     new Claim(ClaimTypes.Role, role)
                 };
 
+                // Token configuratie, zoals de inhoud van de token, verloop datum en de key die in de config zit
                 var tokenDescriptor = new SecurityTokenDescriptor
                 {
                     Subject = new ClaimsIdentity(claims),
@@ -57,34 +66,40 @@ namespace Project_Display_MVC.Services
                     SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
                 };
 
+                // token aanmakken en omzetten naar een string
                 var token = tokenHandler.CreateToken(tokenDescriptor);
                 return tokenHandler.WriteToken(token);
             }
+
+            // error handling
             catch (Exception ex)
             {
                 throw new ApplicationException("Er is een fout opgetreden bij het genereren van de token.", ex);
             }
         }
 
-
+        // Verstuurt de magic link per email
         public async Task SendMagicLinkAsync(string email, string callbackUrl)
         {
             try
             {
+                // email validatie
                 if (string.IsNullOrWhiteSpace(email))
                     throw new ArgumentException("E-mailadres mag niet leeg zijn.");
 
+                // opbouw van het email bericht
                 var message = new MimeMessage();
                 message.From.Add(MailboxAddress.Parse("noreply@localhost.com"));
                 message.To.Add(MailboxAddress.Parse(email));
                 message.Subject = "Je login link";
-                message.Body = new TextPart(MimeKit.Text.TextFormat.Html)
+                message.Body = new TextPart(MimeKit.Text.TextFormat.Html)   
                 {
-                    Text = $"<a href='{callbackUrl}'>Klik hier om in te loggen</a>"
+                    Text = $"<a href='{callbackUrl}'>Klik hier om in te loggen</a>" // Inhoud van de email, callback url is een gegenereerde token als parameter
                 };
 
+                // bericht verzenden via smtp (lokaal) met de smtp-client MailKit
                 using var smtp = new SmtpClient();
-                await smtp.ConnectAsync("localhost", 25, SecureSocketOptions.None); // Papercut
+                await smtp.ConnectAsync("localhost", 25, SecureSocketOptions.None); // Papercut word gebruikt als lokale email tool, dit moet later veranderd worden naar bijvoorbeeld gmail
                 await smtp.SendAsync(message);
                 await smtp.DisconnectAsync(true);
             }
@@ -100,20 +115,22 @@ namespace Project_Display_MVC.Services
             }
         }
 
+        // Valideert de token en logt de gebruiker in
         public ClaimsPrincipal? ValidateToken(string token)
         {
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(_secret);
+            var tokenHandler = new JwtSecurityTokenHandler(); // handler voor het valideren van de token
+            var key = Encoding.ASCII.GetBytes(_secret); // haalt de key op die eerder werd gebruikt om de token aan te maken, maar nu om te verifiëren
 
             try
             {
+                // Valideert de token en haalt de claims op
                 var principal = tokenHandler.ValidateToken(token, new TokenValidationParameters
                 {
-                    ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(key),
-                    ValidateIssuer = false,
-                    ValidateAudience = false,
-                    ClockSkew = TimeSpan.Zero
+                    ValidateIssuerSigningKey = true, // Controleert of de token is ondertekend met de juiste key
+                    IssuerSigningKey = new SymmetricSecurityKey(key), //
+                    ValidateIssuer = false, // er word niet gecontrolleerd op wie de token heeft uitgegeven
+                    ValidateAudience = false, // er word niet gecontroleerd voor welk publiek de token bedoeld is 
+                    ClockSkew = TimeSpan.Zero // Geen speling op de vervaldatum, precies 15 minuten
                 }, out _);
 
                 return principal;

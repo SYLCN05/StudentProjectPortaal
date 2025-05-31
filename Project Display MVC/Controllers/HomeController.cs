@@ -63,7 +63,7 @@ namespace Project_Display_MVC.Controllers
 
             if (success)
             {
-                TempData["SuccessMessage"] = "Je video is succesvol geüpload en wacht op goedkeuring.";
+                TempData["SuccessMessage"] = "Je video is succesvol geï¿½pload en wacht op goedkeuring.";
                 TempData["MessageType"] = "success";
                 return View();
             }
@@ -73,42 +73,49 @@ namespace Project_Display_MVC.Controllers
             return View();
         }
 
+  // Verstuurt de magic link naar het opgegeven email adres
         [HttpPost]
         public async Task<IActionResult> SendMagicLink(string email)
         {
             try
             {
+                // Geneereer een token op basis van email adres
                 var token = _magicLinkService.GenerateToken(email);
-                var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme);
 
+                // Stelt een callback url in die de token bevat
+                var callbackUrl = Url.Action("VerifyToken", "Home", new { token = token }, Request.Scheme); 
+
+                // Verstuurt de link via e-mail
                 await _magicLinkService.SendMagicLinkAsync(email, callbackUrl);
 
+                // toont de linkverzonden view
                 return View("LinkVerzonden");
             }
             catch (ApplicationException ex)
             {
-                // Voeg foutmelding toe aan het model zodat het zichtbaar is in de view
+                // Foutmelding in het inlog scherm
                 ModelState.AddModelError(string.Empty, ex.InnerException?.Message ?? ex.Message);
                 return View("Login");
             }
         }
 
+        // Verifieer de token en logt de gebruiker in
         public IActionResult VerifyToken(string token)
         {
+            // poging tot validatie
             var principal = _magicLinkService.ValidateToken(token);
             if (principal == null) return Unauthorized();
 
-            var email = principal.FindFirst(ClaimTypes.Email)?.Value;
-
+            // Plaats token in een cookie voor authenticatie
             Response.Cookies.Append("auth_token", token, new CookieOptions
             {
                 HttpOnly = true,
-                Secure = false, // alleen true als je HTTPS gebruikt
+                Secure = false, // true bij https
                 SameSite = SameSiteMode.Strict,
                 Expires = DateTime.UtcNow.AddMinutes(15)
             });
 
-            return RedirectToAction("Index"); 
+            return RedirectToAction("Index"); // terug naar hoofdpagina
         }
 
         
