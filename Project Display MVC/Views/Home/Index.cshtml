@@ -5,57 +5,61 @@
 }
 
 <div class="container">
-    <div class="row flex-lg-row-reverse align-items-center bg-light bg-white col-xxl-10 mx-auto py-4">
-        <div class="col-lg-4 ms-lg-4">
-            <div style="" class="lc-block mb-4">
-                <img class="img-fluid shadow rounded" src="https://placehold.co/316x316">
-            </div>
-        </div>
-        <div class="col-lg-7 ps-lg-4">
+    <div class="row align-items-center py-5">
+        <div class="col-lg-7 offset-lg-1 pe-lg-4">
             <div class="lc-block mb-4">
-                <div editable="rich">
-                    <h1 class="rfs-30 fw-bold">Windesheim Project upload portaal</h1>
-                </div>
+                <h1 class="rfs-30 fw-bold text-primary mb-3">Welkom bij het Windesheim Projectportaal</h1>
             </div>
             <div class="lc-block mb-4">
-                <div editable="rich">
-                    <p class="lead"> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc et metus id ligula malesuada placerat sit</p>
-                </div>
+                <p class="lead text-muted">
+                    Ontdek en deel inspirerende projectvideo’s van Windesheim-studenten. Upload je eigen werk, bekijk videos en deel je creativiteit!
+                </p>
             </div>
             <div class="lc-block">
-                <a class="btn btn-primary btn-lg" asp-controller="#" asp-action="#">Bekijk alle video's</a>
+                <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="VideosOverzicht">Bekijk alle video’s</a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="lc-block mb-4">
+                <img class="img-fluid" src="~/img/images.png" alt="Windesheim Logo" style="max-width: 80%; height: auto;" />
             </div>
         </div>
     </div>
 
     <!-- Video overzicht sectie (met 3 random videos) -->
-    <div class="row mt-5">
-        <div class="col-12">
-            <h2 class="text-center fw-bold">Video Overzicht</h2>
-            <p class="text-center">Bekijk interessante en relevante video's voor je project.</p>
+    <div class="row mt-4 justify-content-center">
+        <div class="col-lg-10 text-center">
+            <div class="lc-block mb-4">
+                <h2 class="rfs-30 fw-bold text-primary mb-3">Video Overzicht</h2>
+                <p class="lead text-muted">Ontdek interessante en relevante projectvideo’s van onze studenten.</p>
+            </div>
         </div>
     </div>
 
-    <div class="container" style="display:flex; justify-content:space-around; gap:20px; margin-top:50px; padding-bottom:20px; flex-direction:row;">
+    <div class="row justify-content-center" style="gap: 20px; margin-top: 30px; padding-bottom: 40px;">
         @if (Model.Any())
         {
             @foreach (var video in Model)
             {
-                <div class="card rounded" style="padding: 15px; max-width:30%; overflow:visible;">
-                    <h4 style="overflow-wrap:break-word; margin-bottom: 10px;">@video.Title</h4>
-                    <video style="width:100%; height:auto; display:block;" preload="metadata" class="rounded mb-2" onerror="this.poster='https://placehold.co/80x50?text=Video+Error';">
-                        <source src="@Url.Action("StreamVideo", "Admin", new { Path = video.VideoPad })" type="video/mp4">
-                        Je browser ondersteunt deze video niet.
-                    </video>
-                    <p style="overflow-wrap: normal; margin-bottom: 10px;">Geupload door: @video.Student.Email</p>
-                    <a class="btn btn-primary" asp-controller="Home" asp-action="BekijkenVideo" asp-route-id="@video.Id">Bekijken</a>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card rounded h-100" style="padding: 15px;">
+                        <h4 style="overflow-wrap: break-word; margin-bottom: 10px;">@video.Title</h4>
+                        <video style="width: 100%; height: auto; display: block;" preload="metadata" class="rounded mb-2" onerror="this.poster='https://placehold.co/80x50?text=Video+Error';">
+                            <source src="@Url.Action("StreamVideo", "Admin", new { Path = video.VideoPad })" type="video/mp4">
+                            Je browser ondersteunt deze video niet.
+                        </video>
+                        <p style="overflow-wrap: normal; margin-bottom: 10px;">Geupload door: @video.Student.Email</p>
+                        <a class="btn btn-primary mt-auto" asp-controller="Home" asp-action="BekijkenVideo" asp-route-id="@video.Id">Bekijken</a>
+                    </div>
                 </div>
             }
         }
         else
         {
-            <div class="alert alert-info text-center w-100">
-                <p>Geen goedgekeurde video's beschikbaar.</p>
+            <div class="col-lg-10 text-center">
+                <div class="alert alert-info">
+                    <p>Geen goedgekeurde video's beschikbaar.</p>
+                </div>
             </div>
         }
     </div>
