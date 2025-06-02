@@ -14,10 +14,12 @@
                 <div class="card-body p-5">
                     <form asp-action="Upload" method="post" enctype="multipart/form-data" id="uploadForm">
                         <div class="mb-4">
-                            <input id="title" class="form-control form-control-lg" name="title" placeholder="Projectnaam" />
+                            <input id="title" class="form-control form-control-lg" name="title" placeholder="Projectnaam" maxlength="50" />
+                            <small class="form-text text-muted">Resterende karakters: <span id="titleCount">50</span></small>
                         </div>
                         <div class="mb-4">
-                            <textarea id="description" class="form-control form-control-lg" rows="5" name="beschrijving" placeholder="Beschrijving"></textarea>
+                            <textarea id="description" class="form-control form-control-lg" rows="5" name="beschrijving" placeholder="Beschrijving" maxlength="300"></textarea>
+                            <small class="form-text text-muted">Resterende karakters: <span id="descriptionCount">300</span></small>
                         </div>
                         <div class="mb-4">
                             <input class="form-control form-control-lg" type="file" name="videoFile" id="videoFile" accept=".mp4" />
@@ -91,5 +93,18 @@
             modal.show();
             document.getElementById(modalId).addEventListener('hidden.bs.modal', () => modal._element.remove());
         }
+    });
+
+        //Karakterteller titel en beschrijving (50 titel en 300 beschrijving)
+        document.getElementById('title').addEventListener('input', function () {
+        const maxLength = 50;
+        const currentLength = this.value.length;
+        document.getElementById('titleCount').textContent = maxLength - currentLength;
+    });
+
+    document.getElementById('description').addEventListener('input', function () {
+        const maxLength = 300;
+        const currentLength = this.value.length;
+        document.getElementById('descriptionCount').textContent = maxLength - currentLength;
     });
 </script>
