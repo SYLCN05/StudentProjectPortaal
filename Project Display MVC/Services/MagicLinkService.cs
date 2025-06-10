@@ -14,12 +14,18 @@ namespace Project_Display_MVC.Services
     public class MagicLinkService : IMagicLinkService
     {
         private readonly string _secret;
+        private readonly SmtpSettings _smtpSettings;
 
-        // Dit haalt de jwt key uit de config
-        public MagicLinkService(IOptions<Configuration.JwtSettings> jwtOptions)
+        // Dit haalt de jwt key en smtp settings uit de config
+        public MagicLinkService(
+            IOptions<Configuration.JwtSettings> jwtOptions,
+            IOptions<SmtpSettings> smtpOptions)
         {
             _secret = jwtOptions.Value.Secret
                 ?? throw new ArgumentNullException(nameof(jwtOptions.Value.Secret), "Jwt key ontbreekt");
+
+            _smtpSettings = smtpOptions.Value
+                ?? throw new ArgumentNullException(nameof(smtpOptions.Value), "SMTP-instellingen ontbreken");
         }
 
         // Genereert een jwt token op basis van het ingevulde e-mailadres
@@ -81,36 +87,37 @@ namespace Project_Display_MVC.Services
         // Verstuurt de magic link per email
         public async Task SendMagicLinkAsync(string email, string callbackUrl)
         {
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException("E-mailadres mag niet leeg zijn.");
+
             try
             {
-                // email validatie
-                if (string.IsNullOrWhiteSpace(email))
-                    throw new ArgumentException("E-mailadres mag niet leeg zijn.");
-
-                // opbouw van het email bericht
+                // opbouw van het mail bericht
                 var message = new MimeMessage();
-                message.From.Add(MailboxAddress.Parse("noreply@localhost.com"));
+                message.From.Add(MailboxAddress.Parse(_smtpSettings.SenderEmail)); // Haalt de verzendemail uit de configuratie
                 message.To.Add(MailboxAddress.Parse(email));
-                message.Subject = "Je login link";
-                message.Body = new TextPart(MimeKit.Text.TextFormat.Html)   
+                message.Subject = "Je login link"; // onderwerp van de email
+                message.Body = new TextPart(MimeKit.Text.TextFormat.Html)
                 {
-                    Text = $"<a href='{callbackUrl}'>Klik hier om in te loggen</a>" // Inhoud van de email, callback url is een gegenereerde token als parameter
+                    Text = $"<a href='{callbackUrl}'>Klik hier om in te loggen</a>" // inhoud van de email
                 };
 
-                // bericht verzenden via smtp (lokaal) met de smtp-client MailKit
-                using var smtp = new SmtpClient();
-                await smtp.ConnectAsync("localhost", 25, SecureSocketOptions.None); // Papercut word gebruikt als lokale email tool, dit moet later veranderd worden naar bijvoorbeeld gmail
+                //bericht verzending met met smtp-client MailKit
+                using var smtp = new SmtpClient(); //
+                await smtp.ConnectAsync(_smtpSettings.Host, _smtpSettings.Port, SecureSocketOptions.StartTls);
+
+                // Log in met Gmail-gebruikersnaam en app-wachtwoord
+                await smtp.AuthenticateAsync(_smtpSettings.Username, _smtpSettings.Password);
+
                 await smtp.SendAsync(message);
                 await smtp.DisconnectAsync(true);
             }
             catch (SmtpCommandException smtpEx)
             {
-                // Specifieke fout van MailKit
                 throw new ApplicationException("Er is een SMTP-fout opgetreden tijdens het verzenden van de e-mail.", smtpEx);
             }
             catch (Exception ex)
             {
-                // Algemene foutafhandeling
                 throw new ApplicationException("Er is een fout opgetreden bij het verzenden van de magic link.", ex);
             }
         }

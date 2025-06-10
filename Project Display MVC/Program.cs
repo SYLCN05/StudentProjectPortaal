@@ -21,6 +21,8 @@ builder.Services.Configure<Project_Display_MVC.Configuration.JwtSettings>(
     builder.Configuration.GetSection("Jwt")
 );
 
+builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection("SmtpSettings"));
+
 // Magic Link Service toevoegen aan DI
 builder.Services.AddScoped<IMagicLinkService, MagicLinkService>();
 builder.Services.AddScoped<VideoService>(); // DI voor de VideoService
@@ -82,9 +84,8 @@ app.MapControllers();
 app.UseRouting();
 
 app.UseMiddleware<JwtCookieMiddleware>();
-app.UseAuthentication(); 
+app.UseAuthentication();
 app.UseAuthorization();
-
 
 app.MapControllerRoute(
     name: "default",
